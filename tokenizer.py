@@ -2,6 +2,7 @@ with open("data/input.txt", "r", encoding="utf-8") as file:
     text = file.read()
 
 chars = sorted(set(text))
+vocab_size = len(chars)
 
 stoi = { ch:i for i, ch in enumerate(chars) }
 itos = { i:ch for i, ch in enumerate(chars) }
@@ -16,3 +17,10 @@ def decode(l):
 
 if __name__ == "__main__":
     sentence = "hello world"
+
+    encoded = encode(sentence)
+    decoded = decode(encoded)
+
+    assert sentence == decoded
+
+    print("Tokenizer verification passed.")

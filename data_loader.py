@@ -53,3 +53,13 @@ if __name__ == "__main__":
     data = torch.tensor(encode(text), dtype=torch.long)
     loader = DataLoader(data, block_size, batch_size, device)
     x, y = loader.get_batch("train")
+
+    assert x.shape == (batch_size, block_size)
+    assert y.shape == (batch_size, block_size)
+
+    assert torch.equal(x[:, 1:], y[:, :-1])
+
+    print("Input:", decode(x[0].tolist()))
+    print("Target:", decode(y[0].tolist()))
+
+    print("Data loader verification passed.")
